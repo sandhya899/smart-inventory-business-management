@@ -14,4 +14,3 @@ A direct, responsive smart inventory and business management dashboard.
 ```bash
 python3 -m http.server 4173
 ```
-Smart inventory and business management dashboard
