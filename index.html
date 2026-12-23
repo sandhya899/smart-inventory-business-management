@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <title>Stockly — Inventory & Business</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Stockly home">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span>
+        <span>Stockly</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Overview</span></button>
+        <button class="nav-item" data-view="inventory"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg><span>Inventory</span></button>
+        <button class="nav-item" data-view="sales"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 16 4-4 3 3 5-7"/></svg><span>Sales</span></button>
+        <button class="nav-item" data-view="suppliers"><svg viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M7 21v-7h10v7M9 10h6"/></svg><span>Suppliers</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" id="settingsBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H6v-2.6h.4a1.7 1.7 0 0 0 1.6-1A1.7 1.7 0 0 0 7.7 8l-.1-.1L9.4 6l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6V4.6H15v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14H21a1.7 1.7 0 0 0-1.6 1Z"/></svg><span>Settings</span></button>
+        <div class="profile">
+          <div class="avatar">SK</div>
+          <div><strong>Sam Kitchen</strong><small>Administrator</small></div>
+          <button class="icon-btn dots" aria-label="Profile menu">•••</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <label class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="searchInput" type="search" placeholder="Search inventory..." />
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="top-actions">
+          <button class="icon-btn notification" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span></span></button>
+          <button class="primary-btn" id="addProductBtn"><span>＋</span> Add product</button>
+        </div>
+      </header>
+
+      <section class="content" id="content">
+        <div class="page-heading">
+          <div><p class="eyebrow" id="dateLabel">BUSINESS OVERVIEW</p><h1>Good morning, Sam</h1></div>
+          <button class="range-btn" id="rangeBtn">This month <span>⌄</span></button>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon purple"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5"/></svg></span><span class="trend up">+8.2%</span></div><p>Total inventory</p><h2 id="inventoryValue">$84,240</h2><small>1,248 units across 86 products</small></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon green"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 16 4-4 3 3 5-7"/></svg></span><span class="trend up">+12.5%</span></div><p>Monthly sales</p><h2>$32,580</h2><small>328 orders completed</small></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon orange"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="trend warning">Needs attention</span></div><p>Low stock items</p><h2 id="lowStockCount">14</h2><small>Below reorder point</small></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-icon blue"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 8h5M19.5 5.5v5"/></svg></span><span class="trend up">+4.1%</span></div><p>Active customers</p><h2>1,842</h2><small>96 new this month</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel sales-panel">
+            <div class="panel-header"><div><h3>Sales overview</h3><p>Revenue performance</p></div><button class="panel-menu" aria-label="Chart menu">•••</button></div>
+            <div class="chart-summary"><div><strong>$32,580</strong><span class="trend up">+12.5%</span></div><div class="legend"><span><i class="dot purple-dot"></i> Revenue</span><span><i class="dot gray-dot"></i> Previous</span></div></div>
+            <div class="chart" id="salesChart" aria-label="Sales chart">
+              <div class="grid-lines"><i></i><i></i><i></i><i></i></div>
+              <svg viewBox="0 0 720 220" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7259d9" stop-opacity=".22"/><stop offset="1" stop-color="#7259d9" stop-opacity="0"/></linearGradient></defs>
+                <path class="area" d="M0 180 C70 165 90 130 150 145 S235 175 300 112 S390 92 440 118 S520 65 575 82 S650 50 720 35 L720 220 L0 220 Z"/>
+                <path class="previous" d="M0 195 C70 185 100 160 155 170 S240 155 300 145 S390 165 445 145 S535 125 590 130 S660 100 720 108"/>
+                <path class="line" d="M0 180 C70 165 90 130 150 145 S235 175 300 112 S390 92 440 118 S520 65 575 82 S650 50 720 35"/>
+              </svg>
+              <div class="chart-labels"><span>Sep 1</span><span>Sep 5</span><span>Sep 10</span><span>Sep 15</span><span>Sep 20</span><span>Sep 25</span><span>Sep 30</span></div>
+            </div>
+          </article>
+
+          <article class="panel category-panel">
+            <div class="panel-header"><div><h3>Inventory by category</h3><p>Distribution of 1,248 units</p></div><button class="panel-menu" aria-label="Category menu">•••</button></div>
+            <div class="donut-wrap">
+              <div class="donut"><div><strong>1,248</strong><span>Units</span></div></div>
+            </div>
+            <div class="category-list">
+              <div><span><i style="background:#7259d9"></i>Electronics</span><strong>428</strong><em>34%</em></div>
+              <div><span><i style="background:#ef9b62"></i>Furniture</span><strong>312</strong><em>25%</em></div>
+              <div><span><i style="background:#68a7e8"></i>Office supplies</span><strong>286</strong><em>23%</em></div>
+              <div><span><i style="background:#a6bd7e"></i>Accessories</span><strong>222</strong><em>18%</em></div>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel table-panel">
+          <div class="panel-header">
+            <div><h3>Recent inventory</h3><p>Live stock levels and product status</p></div>
+            <button class="text-btn" id="viewAllBtn">View all <span>→</span></button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Stock</th><th>Price</th><th>Status</th><th></th></tr></thead>
+              <tbody id="inventoryTable"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header"><div><p class="eyebrow">INVENTORY</p><h2 id="modalTitle">Add new product</h2></div><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div>
+        <form id="productForm">
+          <label>Product name<input name="name" required placeholder="e.g. Wireless keyboard" /></label>
+          <div class="form-row"><label>SKU<input name="sku" required placeholder="ACC-001" /></label><label>Category<select name="category"><option>Electronics</option><option>Furniture</option><option>Office supplies</option><option>Accessories</option></select></label></div>
+          <div class="form-row"><label>Stock<input name="stock" type="number" min="0" required value="20" /></label><label>Price<input name="price" type="number" min="0" step="0.01" required value="49.00" /></label></div>
+          <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn">Add product</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
